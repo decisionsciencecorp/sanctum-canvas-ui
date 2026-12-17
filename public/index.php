@@ -122,19 +122,36 @@ function h(string $s): string
   </head>
   <body class="home-body">
     <a class="home-skip" href="#home-tiles">Skip to the list of pages</a>
+    <header class="home-mast">
+      <div class="home-mast__inner">
+        <a class="home-brand" href="/" aria-label="Sanctum Canvas — lab home">
+          <img class="home-brand__logo" src="/assets/img/sanctum-logo.svg" alt="" width="38" height="38" />
+          <span class="home-brand__text">
+            <span class="home-brand__name">Sanctum Canvas</span>
+            <span class="home-brand__sub">Track A Review Lab</span>
+          </span>
+        </a>
+        <a class="home-mast__link" href="https://sanctumos.org">
+          <span class="home-mast__link-long">Back to </span>sanctumos.org <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </header>
+
     <main class="home-main" id="lab-home">
       <header class="home-hero">
         <p class="home-kicker">Sanctum Canvas &middot; Track A review lab</p>
-        <h1>What do you want to look at?</h1>
-        <p class="home-lede">
-          This site is the review surface for the ported chat-to-screen renderer.
-          A model writes a short program using the full OpenUI component catalog; the canvas turns it into live UI.
-          Nothing here talks to a real model &mdash; every page runs on saved or scripted data,
-          so what you see is the renderer, not a model&rsquo;s mood.
-        </p>
-        <p class="home-lede home-lede--small">
-          If you only have two minutes, open the <a href="/walkthrough.php">guided walkthrough</a>.
-        </p>
+        <div class="home-hero__body">
+          <h1>What do you want to look at?</h1>
+          <p class="home-lede">
+            This site is the review surface for the ported chat-to-screen renderer.
+            A model writes a short program using the full OpenUI component catalog; the canvas turns it into live UI.
+            Nothing here talks to a real model &mdash; every page runs on saved or scripted data,
+            so what you see is the renderer, not a model&rsquo;s mood.
+          </p>
+          <p class="home-lede home-lede--small">
+            If you only have two minutes, open the <a href="/walkthrough.php">guided walkthrough</a>.
+          </p>
+        </div>
       </header>
 
       <section class="home-tiles" id="home-tiles" aria-label="Lab pages">
@@ -144,20 +161,28 @@ function h(string $s): string
             <span class="home-tile__kicker"><?= h($t['kicker']) ?></span>
             <?php if (!empty($t['tag'])): ?><span class="home-tile__tag"><?= h($t['tag']) ?></span><?php endif; ?>
           </div>
-          <h2 class="home-tile__title"><?= h($t['title']) ?></h2>
-          <p class="home-tile__what"><?= h($t['what']) ?></p>
-          <p class="home-tile__expect"><strong>What to expect:</strong> <?= h($t['expect']) ?></p>
-          <span class="home-tile__cta" aria-hidden="true">Open &rarr;</span>
+          <div class="home-tile__body">
+            <h2 class="home-tile__title"><?= h($t['title']) ?></h2>
+            <p class="home-tile__what"><?= h($t['what']) ?></p>
+            <p class="home-tile__expect"><strong>What to expect:</strong> <?= h($t['expect']) ?></p>
+            <span class="home-tile__cta" aria-hidden="true">Open &rarr;</span>
+          </div>
         </a>
         <?php endforeach; ?>
       </section>
+    </main>
 
-      <footer class="home-foot">
+    <footer class="home-foot">
+      <div class="home-foot__inner">
         <p>
           Reading the code instead? Runtime lives under <code>/assets/js/</code>; the host mount contract is
           <code>canvas-host-v1</code>. Lab pages under <code>/lab/</code> are review chrome only.
         </p>
-      </footer>
-    </main>
+        <a class="home-foot__brand" href="https://sanctumos.org">
+          <img src="/assets/img/sanctum-logo.svg" alt="" width="24" height="24" />
+          <span>SanctumOS</span>
+        </a>
+      </div>
+    </footer>
   </body>
 </html>
